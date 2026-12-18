@@ -7,12 +7,14 @@ import { useScaffoldEventHistory } from "~~/hooks/scaffold-eth";
 
 const Events: NextPage = () => {
   // BuyTokens Events
+  // eslint-disable-next-line @typescript-eslint/no-deprecated
   const { data: buyTokenEvents, isLoading: isBuyEventsLoading } = useScaffoldEventHistory({
     contractName: "Vendor",
     eventName: "BuyTokens",
   });
 
   // SellTokens Events
+  // eslint-disable-next-line @typescript-eslint/no-deprecated
   const { data: sellTokenEvents, isLoading: isSellEventsLoading } = useScaffoldEventHistory({
     contractName: "Vendor",
     eventName: "SellTokens",

@@ -3,7 +3,7 @@ import { parseEther } from "viem";
 export function multiplyTo1e18(tokens: string | bigint) {
   try {
     return parseEther(tokens.toString());
-  } catch (err) {
+  } catch {
     // wrong tokens value
     return 0n;
   }

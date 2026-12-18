@@ -23,7 +23,6 @@ contract Vendor is Ownable {
     YourToken public immutable yourToken;
     uint256 public constant tokensPerEth = 100;
 
-
     ////////////////
     /// Events /////
     ////////////////
@@ -43,7 +42,7 @@ contract Vendor is Ownable {
     /// Functions /////
     ///////////////////
 
-    function buyTokens() external payable { 
+    function buyTokens() external payable {
         if (msg.value == 0) revert InvalidEthAmount();
 
         uint256 amountOfTokens = msg.value * tokensPerEth;
@@ -54,13 +53,13 @@ contract Vendor is Ownable {
         emit BuyTokens(msg.sender, msg.value, amountOfTokens);
     }
 
-    function withdraw() public onlyOwner { 
+    function withdraw() public onlyOwner {
         uint256 amount = address(this).balance;
-        (bool success,) = owner().call{value: amount}("");
+        (bool success,) = owner().call{ value: amount }("");
         if (!success) revert EthTransferFailed(owner(), amount);
     }
 
-    function sellTokens(uint256 amount) public { 
+    function sellTokens(uint256 amount) public {
         if (amount == 0) revert InvalidTokenAmount();
 
         uint256 amountOfETH = amount / tokensPerEth;
@@ -69,7 +68,7 @@ contract Vendor is Ownable {
 
         yourToken.transferFrom(msg.sender, address(this), amount);
 
-        (bool success,) = msg.sender.call{value: amountOfETH}("");
+        (bool success,) = msg.sender.call{ value: amountOfETH }("");
         if (!success) revert EthTransferFailed(msg.sender, amountOfETH);
 
         emit SellTokens(msg.sender, amount, amountOfETH);
